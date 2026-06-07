@@ -1,0 +1,5 @@
+llm:
+  default_model: ollama/qwen3:8b
+  tasks:
+    ingest_summary: ollama/qwen3:8b
+    code_extraction: google/gemma-3-27b-it

@@ -1,0 +1,8 @@
+# Copy to config.yaml and customize. Secrets go in .env only.
+
+llm:
+  default_model: ollama/qwen3:8b
+  # Optional per-task overrides (future use)
+  tasks:
+    ingest_summary: ollama/qwen3:8b
+    code_extraction: google/gemma-3-27b-it

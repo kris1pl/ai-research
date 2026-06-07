@@ -1,0 +1,12 @@
+slug: ds-star
+title: "DS-STAR: Data Science Agent for Solving Diverse Tasks across Heterogeneous Formats and Open-Ended Queries"
+authors:
+  - Jaehyun Nam
+  - Jinsung Yoon
+  - Jiefeng Chen
+  - Raj Sinha
+  - Jinwoo Shin
+  - Tomas Pfister
+arxiv: "2509.21825"
+source_pdf: ds-star-arxiv-2509-21825.pdf
+pdf_path: raw/papers/ds-star/ds-star-arxiv-2509-21825.pdf

@@ -1,5 +1,5 @@
 llm:
-  default_model: ollama/qwen3:8b
+  default_model: deepseek-ai/deepseek-v3.1
   tasks:
-    ingest_summary: ollama/qwen3:8b
-    code_extraction: google/gemma-3-27b-it
+    ingest_summary: deepseek-ai/deepseek-v3.1
+    code_extraction: deepseek-ai/deepseek-v3.1

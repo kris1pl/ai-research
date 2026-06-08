@@ -15,7 +15,7 @@ Schemat wdrożenia: [[schemas/ds-star]].
 
 | Element | Status | Źródło |
 |---------|--------|--------|
-| Algorytm core (DS-STAR) | **Reprodukowalny** | Appendix C + prompty L |
+| Algorytm core (DS-STAR) | **Działa (MVP)** | `experiments/ds-star/` — NVIDIA NIM, test `sales.csv` |
 | DS-STAR+ | **Częściowo** | Alg. 2 w papierze; brak w community code |
 | Benchmarki (DABStep, KramaBench, DA-Code) | Wymaga zewn. datasetów | §4 + Appendix D |
 | Modele (Gemini) | API proprietary | §3, eksperymenty |
@@ -25,10 +25,10 @@ Schemat wdrożenia: [[schemas/ds-star]].
 
 ### Minimalna reprodukcja (własne dane)
 
-1. Sklonuj referencję: `git clone https://github.com/JulesLscx/DS-Star experiments/ds-star-ref`
-2. Podłącz model via `lib/llm.py` (OpenAI-compatible lub Ollama) zamiast Gemini SDK
-3. Umieść CSV/xlsx w `data/`, uruchom pipeline na prostym zapytaniu faktograficznym
-4. Porównaj z koncepcją w [[schemas/ds-star]]
+1. Skonfiguruj `.env` (NVIDIA NIM lub OpenAI-compatible) — patrz `experiments/ds-star/README.md`
+2. `uv run python experiments/ds-star/cli.py -q "..." -d data/sales.csv`
+3. Sprawdź artefakty w `experiments/ds-star/runs/<run_id>/`
+4. Opcjonalnie porównaj z [JulesLscx/DS-Star](https://github.com/JulesLscx/DS-Star) (referencja, nie zależność)
 
 ### Pełna reprodukcja (benchmarki)
 
@@ -51,7 +51,7 @@ Schemat wdrożenia: [[schemas/ds-star]].
 
 ## Następne kroki
 
-1. Klon `experiments/ds-star-ref` gdy gotowy do testów runtime
-2. Adaptacja providera na `lib/llm.py`
-3. Test na danych tradingowych ([[domains/trading]]) — prosty CSV OHLCV + zapytanie faktograficzne
-4. Implementacja DS-STAR+ jako osobny eksperyment (Generator + Writer)
+1. Test na danych tradingowych ([[domains/trading]]) — CSV OHLCV + zapytanie faktograficzne
+2. Per-agent model routing (Verifier vs Coder)
+3. Implementacja DS-STAR+ jako osobny eksperyment (Generator + Writer)
+4. Benchmarki zewnętrzne (DABStep, KramaBench) — poza MVP

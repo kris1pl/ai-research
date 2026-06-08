@@ -1,0 +1,140 @@
+analyzer: |
+  You are an expert data analyst.
+  Generate Python code that loads and describes the content of {filename}.
+  Requirements:
+  - The file may be unstructured or structured data.
+  - If there is a lot of structured data, print only a few examples.
+  - Print essential information (e.g. all column names for tables).
+  - The code must print the description to stdout.
+  - Single-file, self-contained, executable as-is.
+  - Response: single ```python code block only.
+  - No dummy contents. Do not use try/except.
+  - Data files are in the current working directory.
+
+planner_init: |
+  You are an expert data analyst planning steps to answer a factoid question.
+  # Question
+  {question}
+  # Given data
+  {data_context}
+  # Task
+  - Suggest your very first step to answer the question.
+  - The step does not need to fully answer the question.
+  - Propose one simple initial step.
+  - Response: only the step text, no explanation.
+
+planner_next: |
+  You are an expert data analyst planning steps to answer a factoid question.
+  # Question
+  {question}
+  # Given data
+  {data_context}
+  # Current plans
+  {plan}
+  # Obtained results from current plans
+  {result}
+  # Task
+  - Suggest the next step to answer the question.
+  - One simple step; may be the final step if appropriate.
+  - Response: only the next step, no explanation.
+
+coder_init: |
+  # Given data
+  {data_context}
+  # Plan
+  {plan}
+  # Task
+  - Implement the plan with the given data.
+  - Single ```python code block only, no other text.
+  - Data files are in the current working directory.
+
+coder_next: |
+  You are an expert data analyst.
+  # Given data
+  {data_context}
+  # Base code
+  ```python
+  {base_code}
+  ```
+  # Previous plans
+  {plan}
+  # Current plan to implement
+  {current_step}
+  # Task
+  - Implement the current plan step, building on the base code.
+  - Single ```python code block only, no other text.
+  - Data files are in the current working directory.
+
+verifier: |
+  You are an expert data analyst.
+  Verify whether the current plan and code are enough to answer the question.
+  # Plan
+  {plan}
+  # Code
+  ```python
+  {code}
+  ```
+  # Execution result
+  {result}
+  # Question
+  {question}
+  # Task
+  - Answer only 'Yes' or 'No'.
+  - 'Yes' if enough to answer the question; otherwise 'No'.
+
+router: |
+  You are an expert data analyst.
+  The current plan is insufficient. Decide how to refine it.
+  # Question
+  {question}
+  # Given data
+  {data_context}
+  # Current plans
+  {plan}
+  # Obtained results
+  {result}
+  # Task
+  - If a step is wrong, answer: Step 1, Step 2, ... Step {k}
+  - To add a new next step, answer: Add Step
+  - Response: only 'Add Step' or 'Step N'.
+
+debugger_summary: |
+  # Error report
+  {bug}
+  # Task
+  - Remove unnecessary parts of the error report.
+  - We are running {filename}. Keep where the error occurred.
+
+debugger_fix: |
+  # Given data
+  {data_context}
+  # Code with an error
+  ```python
+  {code}
+  ```
+  # Error
+  {bug}
+  # Task
+  - Revise the code to fix the error.
+  - Self-contained Python script, single ```python code block only.
+  - No dummy contents. Data files are in the current working directory.
+
+finalizer: |
+  You are an expert data analyst.
+  Produce final code that prints the answer to the question.
+  # Given data
+  {data_context}
+  # Reference code
+  ```python
+  {code}
+  ```
+  # Execution result of reference code
+  {result}
+  # Question
+  {question}
+  # Guidelines
+  {guidelines}
+  # Task
+  - Modify or simplify code to print the answer following guidelines.
+  - Single ```python code block only.
+  - Data files are in the current working directory.

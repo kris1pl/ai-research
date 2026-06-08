@@ -115,22 +115,36 @@ def ds_star(q: str, data_paths: list[str], llm) -> tuple[str, str]:
 
 Pełniejszy szkielet z DS-STAR+: patrz historia w git lub [JulesLscx/DS-Star](https://github.com/JulesLscx/DS-Star) jako punkt odniesienia (nie zależność).
 
+## Status implementacji (2026-06-07)
+
+Runtime MVP: `experiments/ds-star/`
+
+```bash
+uv run python experiments/ds-star/cli.py \
+  --query "What is the total sales per department?" \
+  --data data/sales.csv
+```
+
+Artefakty: `experiments/ds-star/runs/<run_id>/` (kroki, kod, logi).
+
+Model testowy: `deepseek-ai/deepseek-v4-flash` (NVIDIA NIM).
+
 ## Struktura katalogów
 
 ```
-experiments/ds-star-minimal/
-├── prompts/           # nasze prompty (inspirowane Appendix L/M)
+experiments/ds-star/
+├── prompts.yaml
+├── config.yaml
+├── pipeline.py, agents.py, executor.py, storage.py, cli.py
 ├── data/
-├── runs/<run_id>/
-├── pipeline.py
-└── llm.py             # import z ../../lib/llm.py
+└── runs/<run_id>/
 ```
 
 ## Checklist wdrożenia
 
-1. [ ] Prompty dopasowane do `lib/llm.py` (Ollama / OpenAI-compatible)
-2. [ ] `exec_python` z timeoutem
-3. [ ] Test: 1 CSV + pytanie faktograficzne
+1. [x] Prompty dopasowane do `lib/llm.py` (Ollama / OpenAI-compatible / NVIDIA NIM)
+2. [x] `exec_python` z timeoutem
+3. [x] Test: 1 CSV + pytanie faktograficzne
 4. [ ] Adaptacja pod [[domains/trading]] — wieloplikowe dane rynkowe
 5. [ ] (Opcjonalnie) DS-STAR+ — Generator + Writer
 

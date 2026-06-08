@@ -1,0 +1,5 @@
+max_refinement_rounds: 5
+exec_timeout_seconds: 60
+debug_attempts: 3
+finalizer_enabled: true
+guidelines: "Print a clear answer to the question. Use readable formatting."

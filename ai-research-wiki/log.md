@@ -49,3 +49,9 @@ Chronologiczny zapis operacji na wiki.
 - Nowy typ strony: `schemas/<slug>.md` — diagram + szkielet kodu + checklist (zawsze przy ingest)
 - DS-STAR: [[schemas/ds-star]] — Mermaid, Python skeleton, confidence: high
 - Zaktualizowano AGENTS.md, research-methodology, karpathy-guidelines
+
+## [2026-06-07] runtime | DS-STAR MVP
+
+- `experiments/ds-star/` — pipeline core (Analyzer → Planner → Coder → Verifier → Router → Finalizer)
+- LLM: NVIDIA NIM (`deepseek-ai/deepseek-v4-flash`) via `lib/llm.py` + `python-dotenv`
+- Test akceptacyjny: `sales.csv` + „total sales per department” → run `20260607T221317Z`

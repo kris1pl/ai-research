@@ -13,12 +13,12 @@
             "state": {
               "type": "markdown",
               "state": {
-                "file": "index.md",
+                "file": "schemas/ds-star.md",
                 "mode": "source",
                 "source": false
               },
               "icon": "lucide-file",
-              "title": "index"
+              "title": "ds-star"
             }
           }
         ]
@@ -94,7 +94,7 @@
             "state": {
               "type": "backlink",
               "state": {
-                "file": "index.md",
+                "file": "schemas/ds-star.md",
                 "collapseAll": false,
                 "extraContext": false,
                 "sortOrder": "alphabetical",
@@ -104,7 +104,7 @@
                 "unlinkedCollapsed": true
               },
               "icon": "links-coming-in",
-              "title": "Linki zwrotne do index"
+              "title": "Linki zwrotne do ds-star"
             }
           },
           {
@@ -113,12 +113,12 @@
             "state": {
               "type": "outgoing-link",
               "state": {
-                "file": "index.md",
+                "file": "schemas/ds-star.md",
                 "linksCollapsed": false,
                 "unlinkedCollapsed": true
               },
               "icon": "links-going-out",
-              "title": "Łącza wychodzące od index"
+              "title": "Łącza wychodzące od ds-star"
             }
           },
           {
@@ -156,13 +156,13 @@
             "state": {
               "type": "outline",
               "state": {
-                "file": "index.md",
+                "file": "schemas/ds-star.md",
                 "followCursor": false,
                 "showSearch": false,
                 "searchQuery": ""
               },
               "icon": "lucide-list",
-              "title": "Konspekt index"
+              "title": "Konspekt ds-star"
             }
           }
         ]
@@ -185,11 +185,13 @@
   },
   "active": "99909badc98edfbf",
   "lastOpenFiles": [
-    "schemas/ds-star.md",
+    "sources/ds-star.md",
+    "research-methodology.md",
     "index.md",
+    "log.md",
+    "schemas/ds-star.md",
     "schemas/nam2025-ds-star.md",
     "reproduction/ds-star.md",
-    "sources/ds-star.md",
     "reproduction/nam2025-ds-star.md",
     "algorithms/ds-star-plus-algorithm-2.md",
     "algorithms/ds-star-algorithm-1.md",
